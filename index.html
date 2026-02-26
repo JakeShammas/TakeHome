@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Used Car Dealership</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Used Car Dealership</h1>
+        <p class="subheading">Browse and filter available inventory.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="filters" aria-label="Filters">
+        <section class="panel">
+          <h2>Filter Inventory</h2>
+
+          <form id="filterForm" novalidate>
+            <fieldset>
+              <legend>Year</legend>
+              <div class="grid2">
+                <div class="field">
+                  <label for="minYear">Min year</label>
+                  <input id="minYear" name="minYear" type="number" inputmode="numeric" placeholder="e.g., 2015" />
+                </div>
+                <div class="field">
+                  <label for="maxYear">Max year</label>
+                  <input id="maxYear" name="maxYear" type="number" inputmode="numeric" placeholder="e.g., 2020" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Make</legend>
+              <div class="field">
+                <label for="makeSelect">Select one or more makes</label>
+                <select id="makeSelect" name="makes" multiple size="6" aria-describedby="makeHelp"></select>
+                <p id="makeHelp" class="help">Tip: Hold Ctrl (Windows) / Cmd (Mac) to select multiple.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Mileage</legend>
+              <div class="field">
+                <label for="maxMileage">Max mileage</label>
+                <input id="maxMileage" name="maxMileage" type="number" inputmode="numeric" placeholder="e.g., 30000" />
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Price</legend>
+              <div class="grid2">
+                <div class="field">
+                  <label for="minPrice">Min price</label>
+                  <input id="minPrice" name="minPrice" type="number" inputmode="numeric" placeholder="e.g., 5000" />
+                </div>
+                <div class="field">
+                  <label for="maxPrice">Max price</label>
+                  <input id="maxPrice" name="maxPrice" type="number" inputmode="numeric" placeholder="e.g., 25000" />
+                </div>
+              </div>
+              <p class="help">You can leave Min price blank and only use Max price.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Color</legend>
+              <div class="field">
+                <label for="colorSelect">Select one or more colors</label>
+                <select id="colorSelect" name="colors" multiple size="6"></select>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button type="submit" class="primary">Apply Filters</button>
+              <button type="button" id="resetBtn" class="secondary">Reset</button>
+            </div>
+          </form>
+        </section>
+      </aside>
+
+      <section class="results" aria-label="Results">
+        <div class="results-header">
+          <h2>Available Cars</h2>
+          <p id="resultsCount" class="muted" aria-live="polite"></p>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <section id="carGrid" class="car-grid" aria-label="Car listings">
+          <!-- JS injects cards here -->
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="yearNow"></span> Used Car Dealership</small>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
